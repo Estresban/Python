@@ -55,3 +55,13 @@ def test_robar_de_mazo_vacio():
         mazo.robar()
     with pytest.raises(ValueError):
         mazo.robar()
+        
+def test_barajar_desordena_baraja():
+    mazo = Mazo("Mazo")
+    cartas_antes = list(mazo)
+    
+    mazo.barajar()
+    cartas_despues = list(mazo)
+    
+    assert len(mazo) == 48
+    assert cartas_antes != cartas_despues

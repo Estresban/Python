@@ -1,0 +1,6 @@
+Usuario Ariel ha iniciado sesión
+Usuario Juan (NO) se ha logueado
+01/12/2026 23:05:41 - Usuario jose (NO) se ha logueado
+01/12/2026 23:06:00 - Usuario Esteban se ha logueado
+01/12/2026 23:19:53 - Usuario 3 (NO) se ha logueado
+01/12/2026 23:21:39 - Usuario Esteban se ha logueado

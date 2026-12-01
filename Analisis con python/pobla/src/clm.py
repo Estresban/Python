@@ -29,7 +29,7 @@ df_exportar =pd.DataFrame({
     "Poblacion":poblacion
 })
 
-archivo_csv = Path(__file__).resolve().parent.parent / "datos/poblacionCLM2.csv"
+'''archivo_csv = Path(__file__).resolve().parent.parent / "datos/poblacionCLM2.csv"
 df_exportar.to_csv(archivo_csv, index=False)
 
 archivo_db = Path(__file__).resolve().parent.parent / "datos/poblacionCLM2.db"
@@ -39,6 +39,10 @@ df_exportar.to_sql("evolucion_poblacion_CLM2", conexion, if_exists="replace",ind
 
 conexion.close()
 
+# SACO LA MATRIZ A UN TXT
+with open('matrizpoblacion.txt', 'w', encoding='utf-8') as f:
+    f.write(pd.DataFrame(matriz).to_string(index=False, header=False))'''
+
 print("\n==== Evolución extranjera Castilla La Mancha ====")
 
 plt.figure(figsize=(9, 5))
@@ -47,7 +51,7 @@ plt.title("Poblacion extranjera CLM")
 plt.xlabel("Años")
 plt.xticks(años, rotation=45)
 plt.yticks(poblacion, rotation=45)
-#plt.yticks(range(1_000_000, 8_000_000, 500_000))
+plt.yticks(range(0, 60_000, 5_000))
 plt.ylabel("Población")
 plt.grid(True)
 plt.legend()
@@ -55,6 +59,4 @@ plt.tight_layout()
 plt.ticklabel_format(style='plain', axis='y')
 plt.show()
 
-# SACO LA MATRIZ A UN TXT
-'''with open('matrizpoblacion.txt', 'w', encoding='utf-8') as f:
-    f.write(pd.DataFrame(matriz).to_string(index=False, header=False))'''
+

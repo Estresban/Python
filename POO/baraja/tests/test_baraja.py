@@ -29,7 +29,7 @@ def test_valor_fuera_de_rango():
         Carta(13, 'oros')
 
 
-'''def test_mazo_nuevo_tiene_48_cartas():
+def test_mazo_nuevo_tiene_48_cartas():
     assert len(Mazo()) == 48
 
 
@@ -53,4 +53,4 @@ def test_robar_de_mazo_vacio():
     for _ in range(48):
         mazo.robar()
     with pytest.raises(ValueError):
-        mazo.robar()'''
+        mazo.robar()

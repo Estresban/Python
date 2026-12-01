@@ -1,52 +1,43 @@
+from carta import Carta
 
-
-
-class Carta:
-    PALOS_VALIDOS = ('oros', 'copas', 'espadas', 'bastos')
-
-    def __init__(self, valor, palo):
-        self.valor = valor
-        self.palo = palo
-        
+class Mazo:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self._cartas = self._crearMazo()
+                
+    def _crear_mazo():
+        cartas = []
+        for palo in Carta.PALOS:
+            for valor in range(1, 13):
+                cartas.append(Carta(valor,palo))
+        return cartas
+    
     @property
-    def valor(self): 
-        return self._valor
+    def nombre(self):
+        return self._nombre
     
+    @nombre.setter
+    def nombre(self, nombre):
+        if not isinstance (nombre, str):
+            raise ValueError ("Debe ser una cadeana de texto")
+        self.nombre = nombre
+        
+    def robar(self):
+        if len(self._cartas )== 0:
+            raise ValueError("El mazo esta vacio")
+        carta_robada = self.cartas.pop()
+        return carta_robada
     
-    @valor.setter
-    def valor(self, nuevo_valor):
-        if not isinstance(nuevo_valor, int) or isinstance(nuevo_valor, bool) or not (1 <= nuevo_valor <= 12):
-            raise ValueError('El valor debe ser un número entre 1 y 12')
-        self._valor = nuevo_valor
-        
-    @property
-    def palo(self): 
-        return self._palo
-    
-    @palo.setter
-    def palo(self, nuevo_palo):
-        if nuevo_palo not in self.PALOS_VALIDOS:
-            raise ValueError (f'Palo no válido. Debe ser uno de: {self.PALOS_VALIDOS}')
-        self._palo = nuevo_palo
-        
-        
     def __str__(self):
-        return f'{self.valor} de {self.palo}'
-        
-    def __repr__(self):
-        return f"Carta({self.valor}, '{self.palo}')"
+        cadena = f"Mazo: {self.nombre}\n"
+        for c in self.cartas:
+            cadena = cadena + str(c) + "\n"
     
-    def __hash__(self):
-        return hash((self.valor, self.palo))
-    
-    def __eq__(self, otra):
-        if not isinstance(otra, Carta):
-            return NotImplemented
-        return self.valor == otra.valor and self.palo == otra.palo
-            
-    def __lt__(self,otra):
-        if not isinstance(otra, Carta):
-            return NotImplemented
-        return self.valor < otra.valor
-        
-        
+    def __len__(self):
+        return len(self._cartas)
+
+    def __iter__(self):
+        return iter(self._cartas)
+
+    def __contains__(self, carta):
+        return carta in self._cartas

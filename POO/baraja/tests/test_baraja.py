@@ -1,5 +1,6 @@
 import pytest
-from baraja import Carta
+from carta import Carta
+from baraja import Mazo
 
 
 def test_str_de_carta():
@@ -30,26 +31,26 @@ def test_valor_fuera_de_rango():
 
 
 def test_mazo_nuevo_tiene_48_cartas():
-    assert len(Mazo()) == 48
+    assert len(Mazo("Mazo")) == 48
 
 
 def test_robar_quita_una_carta():
-    mazo = Mazo()
+    mazo = Mazo("Mazo")
     carta = mazo.robar()
     assert len(mazo) == 47
     assert carta not in mazo
 
 
 def test_in_funciona_con_el_mazo():
-    assert Carta(1, 'oros') in Mazo()
+    assert Carta(1, 'oros') in Mazo("Mazo")
 
 
 def test_se_puede_recorrer_el_mazo():
-    assert sum(1 for _ in Mazo()) == 48
+    assert sum(1 for _ in Mazo("Mazo")) == 48
 
 
 def test_robar_de_mazo_vacio():
-    mazo = Mazo()
+    mazo = Mazo("Mazo")
     for _ in range(48):
         mazo.robar()
     with pytest.raises(ValueError):

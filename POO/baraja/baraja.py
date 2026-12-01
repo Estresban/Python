@@ -23,14 +23,16 @@ class Mazo:
             raise TypeError ("Debe ser una cadeana de texto")
         self._nombre = nombre
         
+        
+    def barajar(self):
+        random.shuffle(self._cartas)
+        
     def robar(self):
         if len(self._cartas )== 0:
             raise ValueError("El mazo esta vacio")
         carta_robada = self._cartas.pop()
         return carta_robada
     
-    def barajar(self):
-        random.shuffle(self._cartas)
     
     def __str__(self):
         cadena = f"Mazo: {self.nombre}\n"

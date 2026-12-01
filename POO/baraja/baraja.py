@@ -1,4 +1,5 @@
 from carta import Carta
+import random
 
 class Mazo:
     def __init__(self, nombre):
@@ -27,6 +28,9 @@ class Mazo:
             raise ValueError("El mazo esta vacio")
         carta_robada = self._cartas.pop()
         return carta_robada
+    
+    def barajar(self):
+        random.shuffle(self._cartas)
     
     def __str__(self):
         cadena = f"Mazo: {self.nombre}\n"

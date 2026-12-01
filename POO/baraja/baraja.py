@@ -3,7 +3,7 @@ from carta import Carta
 class Mazo:
     def __init__(self, nombre):
         self.nombre = nombre
-        self._cartas = self._crearMazo()
+        self._cartas = self._crear_mazo()
                 
     def _crear_mazo():
         cartas = []

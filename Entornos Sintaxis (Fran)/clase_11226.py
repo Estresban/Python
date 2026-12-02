@@ -1,7 +1,13 @@
 from pathlib import Path
 
 
+# Mismo nivel
+#ruta_ejemplo = "Python/Entornos Sintaxis (Fran)/clase_11226.py"
 
+# SUBIR 1 NIVEL
+#ruta_ejemplo = "../Python/Entornos Sintaxis (Fran)/clase_11226.py"
+
+# SUBIR 2 NIVELES
 #ruta_ejemplo = "../../Python/Entornos Sintaxis (Fran)/clase_11226.py"
 
 
